@@ -1,0 +1,187 @@
+/* ==========================================
+   AUREUS - SEGMENTED OTP INPUT
+   Keycloak 26.8.1
+   ========================================== */
+
+/* Hide the decorative shield around the OTP field. */
+.aureus-otp-shell .aureus-field-icon {
+    display: none !important;
+}
+
+/* Give the OTP input host the full available width. */
+.aureus-otp-input-host {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Hide the original decorative error icon.
+   The actual Keycloak error message remains visible. */
+.aureus-otp-input-host > :not(.aureus-otp-control) {
+    display: none !important;
+}
+
+/* Main OTP wrapper. */
+.aureus-otp-control {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 10px 0 18px !important;
+    box-sizing: border-box !important;
+}
+
+/* Six digit boxes. */
+.aureus-otp-slots {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+}
+
+/* Individual digit box. */
+.aureus-otp-slot {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    height: 60px !important;
+    box-sizing: border-box !important;
+
+    color: var(--aureus-text) !important;
+    background: var(--aureus-field) !important;
+
+    border: 1px solid var(--aureus-border) !important;
+    border-radius: 13px !important;
+
+    font-size: 23px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+
+    transition:
+        border-color .16s ease,
+        box-shadow .16s ease,
+        background-color .16s ease !important;
+}
+
+/* Digit displayed inside each box. */
+.aureus-otp-digit {
+    display: block !important;
+    color: var(--aureus-text) !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: 1 !important;
+}
+
+/* Filled boxes. */
+.aureus-otp-slot.is-filled {
+    border-color: var(--aureus-gold) !important;
+}
+
+/* Currently active box. */
+.aureus-otp-slot.is-active {
+    border-color: var(--aureus-gold) !important;
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, .18) !important;
+}
+
+/* Original Keycloak input.
+   It remains functional and is submitted normally.
+   Only its visible text and caret are hidden. */
+.aureus-otp-native-input {
+    position: absolute !important;
+    z-index: 2 !important;
+    inset: 0 !important;
+
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 60px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    caret-color: transparent !important;
+    text-shadow: none !important;
+
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    line-height: 1 !important;
+    text-align: left !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+
+    outline: 0 !important;
+    box-shadow: none !important;
+
+    opacity: 1 !important;
+    cursor: text !important;
+}
+
+/* Remove inherited focus styling from the native input. */
+.aureus-otp-native-input:focus {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    caret-color: transparent !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Focus state. */
+.aureus-otp-control:focus-within .aureus-otp-slot.is-active {
+    border-color: var(--aureus-gold) !important;
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, .2) !important;
+}
+
+/* All boxes when the code is complete. */
+.aureus-otp-control.is-complete .aureus-otp-slot {
+    border-color: var(--aureus-gold) !important;
+}
+
+/* Mobile responsiveness. */
+@media (max-width: 420px) {
+    .aureus-otp-slots {
+        gap: 7px !important;
+    }
+
+    .aureus-otp-slot {
+        height: 54px !important;
+        border-radius: 11px !important;
+        font-size: 21px !important;
+    }
+
+    .aureus-otp-native-input {
+        min-height: 54px !important;
+    }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    .aureus-otp-slot {
+        transition: none !important;
+    }
+}
+
+/* Remove the original Aureus field shell outline for OTP only.
+   The six individual boxes retain their own focus styling. */
+.aureus-field-shell.aureus-otp-shell,
+.aureus-field-shell.aureus-otp-shell:focus-within {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Also neutralise common focus decoration applied to descendants
+   of the OTP field shell without changing other form fields. */
+.aureus-field-shell.aureus-otp-shell input,
+.aureus-field-shell.aureus-otp-shell input:focus {
+    outline: 0 !important;
+    box-shadow: none !important;
+}

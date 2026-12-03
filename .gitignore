@@ -1,0 +1,54 @@
+
+# Java / Maven build output
+**/target/
+
+# Node.js / frontend build output
+**/node_modules/
+**/dist/
+**/.next/
+
+# IDE files
+**/.idea/
+*.iml
+*.iws
+*.ipr
+
+# Local configuration containing credentials
+**/src/test/resources/application.properties
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# KYC uploads
+**/uploads/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Keycloak reference files and downloaded artifacts
+keycloak/reference/
+keycloak-themes-*.jar
+
+# Generated project structure
+project-tree.txt
+# Additional secret and certificate protection
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Database backups
+*.dump
+*.backup
+*.bak
+
+# Local deployment files
+.vercel/

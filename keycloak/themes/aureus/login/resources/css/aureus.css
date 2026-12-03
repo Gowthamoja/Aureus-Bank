@@ -1,0 +1,1008 @@
+/* Aureus Bank — Keycloak 26 / PatternFly 5 login theme.
+   Visual styling only: Keycloak continues to handle authentication. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --aureus-bg: #f7f8fa;
+  --aureus-card: #ffffff;
+  --aureus-card-soft: #f1f3f7;
+  --aureus-field: #f7f8fa;
+  --aureus-text: #172033;
+  --aureus-muted: #788397;
+  --aureus-border: #e5e9ef;
+  --aureus-navy: #142b4a;
+  --aureus-button: #142b4a;
+  --aureus-gold: #f5c542;
+  --aureus-accent: #b88916;
+  --aureus-shadow: 0 8px 30px rgba(20, 43, 74, .06);
+}
+
+html.login-pf,
+html.login-pf body,
+html.login-pf body #keycloak-bg {
+  min-height: 100%;
+  margin: 0;
+  background: var(--aureus-bg) !important;
+}
+
+html.login-pf body,
+html.login-pf button,
+html.login-pf input,
+html.login-pf a,
+html.login-pf label {
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+html.login-pf body {
+  color: var(--aureus-text) !important;
+}
+
+.pf-v5-c-login {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* One shared 504px content column for the brand and card.
+   552px outer width includes 24px side gutters on each side. */
+.pf-v5-c-login__container {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 448px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 54px 0 30px !important;
+  box-sizing: border-box !important;
+}
+
+/* Brand row: explicitly left aligned; do not inherit PatternFly centering. */
+.pf-v5-c-login__header,
+#kc-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 50px !important;
+  margin: 0 0 45px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  background: transparent !important;
+}
+
+#kc-header-wrapper {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: initial !important;
+  line-height: normal !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+
+#kc-header-wrapper::before,
+#kc-header-wrapper::after {
+  content: none !important;
+  display: none !important;
+}
+
+.aureus-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  color: inherit !important;
+  text-align: left !important;
+  text-decoration: none !important;
+}
+
+.aureus-brand-mark {
+  display: inline-flex !important;
+  flex: 0 0 50px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 14px !important;
+  background: var(--aureus-navy) !important;
+}
+
+.aureus-brand-mark svg {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  fill: none !important;
+  stroke: var(--aureus-gold) !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.aureus-brand-mark svg path {
+  fill: none !important;
+}
+
+.aureus-brand-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+.aureus-brand-name {
+  display: block !important;
+  color: var(--aureus-navy) !important;
+  font-size: 18px !important;
+  font-weight: 750 !important;
+  line-height: 1.1 !important;
+  letter-spacing: .8px !important;
+}
+
+.aureus-brand-name span {
+  color: var(--aureus-accent) !important;
+}
+
+.aureus-brand-tagline {
+  display: block !important;
+  color: var(--aureus-muted) !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 2.2px !important;
+  white-space: nowrap !important;
+}
+
+/* Card */
+.pf-v5-c-login__main {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  background: var(--aureus-card) !important;
+  border: 1px solid var(--aureus-border) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--aureus-shadow) !important;
+}
+
+.pf-v5-c-login__main::before,
+.pf-v5-c-login__main-header {
+  display: none !important;
+}
+
+.pf-v5-c-login__main-body {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 30px 32px 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+/* The info block is INSIDE main-body in template.ftl.
+   Do not add another 32px horizontal inset or it becomes narrower than the form. */
+.pf-v5-c-login__main-body > .pf-v5-c-login__main-footer {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 32px !important;
+  box-sizing: border-box !important;
+  color: var(--aureus-muted) !important;
+  background: transparent !important;
+}
+
+.pf-v5-c-login__main-footer-band,
+#kc-info,
+#kc-info-wrapper {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Keycloak's separate footer, if a page uses it. */
+.pf-v5-c-login__main > .pf-v5-c-login__main-footer {
+  margin: 0 !important;
+  padding: 0 32px 24px !important;
+  color: var(--aureus-muted) !important;
+  background: transparent !important;
+}
+
+/* Back link, accent rule, heading and description */
+.aureus-back-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 0 27px !important;
+  color: var(--aureus-muted) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+.aureus-back-link span:first-child {
+  display: inline-flex;
+  align-items: center;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.aureus-back-link:hover {
+  color: var(--aureus-navy) !important;
+}
+
+.aureus-login-heading {
+  position: relative !important;
+  margin: 0 0 14px !important;
+  padding-top: 25px !important;
+  color: var(--aureus-text) !important;
+  font-size: 32px !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.9px !important;
+  text-align: left !important;
+}
+
+.aureus-heading-accent {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 46px !important;
+  height: 3px !important;
+  border-radius: 5px !important;
+  background: var(--aureus-gold) !important;
+}
+
+.aureus-login-intro {
+  margin: 0 0 34px !important;
+}
+
+.aureus-login-intro p {
+  margin: 0 !important;
+  color: var(--aureus-muted) !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+/* Theme toggle is anchored to the card's top-right edge. */
+.aureus-theme-control {
+  position: absolute !important;
+  z-index: 5 !important;
+  top: -95px !important;
+  right: 0 !important;
+  margin: 0 !important;
+}
+
+.aureus-theme-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  padding: 0 !important;
+  color: var(--aureus-text) !important;
+  background: var(--aureus-card) !important;
+  border: 1px solid var(--aureus-border) !important;
+  border-radius: 13px !important;
+  cursor: pointer !important;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+
+.aureus-theme-toggle:hover {
+  background: var(--aureus-card-soft) !important;
+  border-color: var(--aureus-gold) !important;
+  transform: translateY(-1px);
+}
+
+.aureus-theme-toggle:focus-visible {
+  outline: 3px solid rgba(245, 197, 66, .45) !important;
+  outline-offset: 2px !important;
+}
+
+.aureus-theme-icon,
+.aureus-theme-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.aureus-theme-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Light mode shows a moon (switch to dark); dark mode shows a sun (switch to light). */
+.aureus-theme-toggle .aureus-sun {
+  display: none !important;
+}
+
+.aureus-theme-toggle .aureus-moon {
+  display: inline-flex !important;
+}
+
+html[data-aureus-theme="dark"] .aureus-theme-toggle .aureus-sun {
+  display: inline-flex !important;
+}
+
+html[data-aureus-theme="dark"] .aureus-theme-toggle .aureus-moon {
+  display: none !important;
+}
+
+/* Form and labels */
+.aureus-login-form {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.aureus-login-form .pf-v5-c-form__group {
+  width: 100% !important;
+  margin: 0 0 22px !important;
+}
+
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text {
+  margin-bottom: 9px !important;
+  color: var(--aureus-text) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+}
+
+/* The outer shell owns the single rounded border. PatternFly's inner span
+   and pseudo-elements must not draw a second rectangular outline. */
+.aureus-field-shell {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 56px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: var(--aureus-field) !important;
+  border: 1px solid var(--aureus-border) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease !important;
+}
+
+.aureus-field-shell:focus-within {
+  border-color: var(--aureus-gold) !important;
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, .18) !important;
+}
+
+.aureus-field-icon {
+  display: inline-flex !important;
+  flex: 0 0 18px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-left: 16px !important;
+  color: var(--aureus-muted) !important;
+  pointer-events: none !important;
+}
+
+.aureus-field-icon svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.aureus-input-control {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: inherit !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+.aureus-input-control::before,
+.aureus-input-control::after {
+  display: none !important;
+  content: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.aureus-input-control input,
+.aureus-field-shell input {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 12px 14px 12px 11px !important;
+  box-sizing: border-box !important;
+  color: var(--aureus-text) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+.aureus-input-control input::placeholder,
+.aureus-field-shell input::placeholder {
+  color: #8995a8 !important;
+  opacity: 1 !important;
+}
+
+.aureus-input-control input:focus,
+.aureus-field-shell input:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Password input group: no PatternFly divider or separate button surface. */
+.aureus-password-group {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.aureus-password-fill {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.aureus-password-visibility {
+  display: flex !important;
+  flex: 0 0 48px !important;
+  align-items: stretch !important;
+  align-self: stretch !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.aureus-password-visibility button,
+.aureus-password-visibility .pf-v5-c-button,
+.aureus-field-shell .pf-v5-c-button.pf-m-control {
+  display: inline-flex !important;
+  flex: 0 0 48px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--aureus-muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.aureus-password-visibility button:hover,
+.aureus-field-shell .pf-v5-c-button.pf-m-control:hover {
+  color: var(--aureus-text) !important;
+  background: transparent !important;
+}
+
+.aureus-password-visibility button:focus-visible {
+  outline: 2px solid var(--aureus-gold) !important;
+  outline-offset: -4px !important;
+}
+
+/* Primary sign-in button */
+.aureus-login-form .pf-v5-c-button.pf-m-primary,
+.pf-v5-c-button.pf-m-primary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 56px !important;
+  margin: 24px 0 0 !important;
+  padding: 14px 20px !important;
+  color: #ffffff !important;
+  background: var(--aureus-button) !important;
+  border: 1px solid var(--aureus-button) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease !important;
+}
+
+.aureus-login-form .pf-v5-c-button.pf-m-primary:hover,
+.pf-v5-c-button.pf-m-primary:hover {
+  color: #142b4a !important;
+  background: #ffd966 !important;
+  border-color: #ffd966 !important;
+  transform: translateY(-1px);
+}
+
+/* Registration divider, action and security note */
+.aureus-register-section {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  background: transparent !important;
+}
+
+.aureus-register-divider {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 0 25px !important;
+}
+
+.aureus-register-divider span {
+  display: block !important;
+  flex: 1 1 auto !important;
+  height: 1px !important;
+  background: var(--aureus-border) !important;
+}
+
+.aureus-register-divider p {
+  margin: 0 !important;
+  color: var(--aureus-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+.aureus-register-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 56px !important;
+  margin: 0 !important;
+  padding: 13px 20px !important;
+  box-sizing: border-box !important;
+  color: var(--aureus-text) !important;
+  background: transparent !important;
+  border: 1px solid var(--aureus-border) !important;
+  border-radius: 13px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease !important;
+}
+
+.aureus-register-button:hover {
+  background: var(--aureus-card-soft) !important;
+  border-color: var(--aureus-gold) !important;
+  transform: translateY(-1px);
+}
+
+.aureus-security-note {
+  margin: 25px 0 0 !important;
+  color: var(--aureus-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  text-align: center !important;
+}
+
+/* Footer outside the card */
+.pf-v5-c-login__container::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Real copyright text is rendered by template.ftl so it can be selected. */
+.aureus-page-footer {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 26px 8px 0 !important;
+  box-sizing: border-box !important;
+  color: var(--aureus-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+html.login-pf ::selection {
+  color: #142b4a;
+  background: #f5c542;
+}
+
+/* Preserve legibility and usability for Keycloak errors, OTP, recovery and tiles. */
+.pf-v5-c-alert {
+  border-radius: 12px !important;
+}
+
+.pf-v5-c-helper-text {
+  font-size: 12px !important;
+}
+
+.pf-v5-c-tile {
+  color: var(--aureus-text) !important;
+  background: var(--aureus-card) !important;
+  border: 1px solid var(--aureus-border) !important;
+  border-radius: 12px !important;
+}
+
+.pf-v5-c-tile__title {
+  color: var(--aureus-text) !important;
+}
+
+input[name="totp"],
+input[name="otp"],
+input[id="totp"],
+input[id="otp"] {
+  min-height: 52px !important;
+  font-size: 20px !important;
+  letter-spacing: 5px !important;
+  text-align: center !important;
+}
+
+.pf-v5-c-login__main img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Dark palette */
+html.login-pf[data-aureus-theme="dark"] {
+  color-scheme: dark;
+  --aureus-bg: #0c1422;
+  --aureus-card: #131f30;
+  --aureus-card-soft: #1a293d;
+  --aureus-field: #0c1727;
+  --aureus-text: #edf1f7;
+  --aureus-muted: #9aa8bc;
+  --aureus-border: #29384c;
+  --aureus-navy: #d9e5f5;
+  --aureus-button: #29466b;
+  --aureus-gold: #f5c542;
+  --aureus-accent: #f5c542;
+  --aureus-shadow: 0 20px 60px rgba(0, 0, 0, .28);
+}
+
+html.login-pf[data-aureus-theme="dark"],
+html.login-pf[data-aureus-theme="dark"] body,
+html.login-pf[data-aureus-theme="dark"] body #keycloak-bg {
+  background: var(--aureus-bg) !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-brand-mark {
+  background: #29466b !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-brand-name {
+  color: #edf1f7 !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-brand-name span,
+html.login-pf[data-aureus-theme="dark"] .aureus-brand-tagline {
+  color: #f5c542 !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .pf-v5-c-login__main {
+  background: var(--aureus-card) !important;
+  border-color: var(--aureus-border) !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-field-shell {
+  background: var(--aureus-field) !important;
+  border-color: transparent !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-field-shell:focus-within {
+  border-color: var(--aureus-gold) !important;
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, .16) !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-field-icon,
+html.login-pf[data-aureus-theme="dark"] .aureus-password-visibility button {
+  color: #9aa8bc !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-input-control input,
+html.login-pf[data-aureus-theme="dark"] .aureus-field-shell input {
+  color: #edf1f7 !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-password-visibility button,
+html.login-pf[data-aureus-theme="dark"] .aureus-field-shell .pf-v5-c-button.pf-m-control {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .pf-v5-c-button.pf-m-primary {
+  color: #ffffff !important;
+  background: #29466b !important;
+  border-color: #29466b !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .pf-v5-c-button.pf-m-primary:hover {
+  color: #142b4a !important;
+  background: #ffd966 !important;
+  border-color: #ffd966 !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-register-button,
+html.login-pf[data-aureus-theme="dark"] .aureus-theme-toggle {
+  color: #edf1f7 !important;
+  background: transparent !important;
+  border-color: var(--aureus-border) !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .aureus-register-button:hover,
+html.login-pf[data-aureus-theme="dark"] .aureus-theme-toggle:hover {
+  background: var(--aureus-card-soft) !important;
+  border-color: var(--aureus-gold) !important;
+}
+
+html.login-pf[data-aureus-theme="dark"] .pf-v5-c-tile {
+  background: var(--aureus-card-soft) !important;
+  border-color: var(--aureus-border) !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .pf-v5-c-login__container {
+    width: calc(100% - 40px) !important;
+    max-width: 448px !important;
+    padding: 26px 0 24px !important;
+  }
+
+  .pf-v5-c-login__header,
+  #kc-header {
+    margin-bottom: 30px !important;
+  }
+
+  .aureus-brand-mark {
+    flex-basis: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+  }
+
+  .aureus-brand-mark svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .aureus-brand-name {
+    font-size: 16px !important;
+  }
+
+  .aureus-brand-tagline {
+    font-size: 9px !important;
+    letter-spacing: 1.8px !important;
+  }
+
+  .pf-v5-c-login__main {
+    border-radius: 20px !important;
+  }
+
+  .pf-v5-c-login__main-body {
+    padding: 25px 23px 0 !important;
+  }
+
+  .pf-v5-c-login__main-body > .pf-v5-c-login__main-footer {
+    padding: 0 0 25px !important;
+  }
+
+  .pf-v5-c-login__main > .pf-v5-c-login__main-footer {
+    padding-right: 23px !important;
+    padding-left: 23px !important;
+  }
+
+  .aureus-login-heading {
+    font-size: 27px !important;
+  }
+
+  .aureus-theme-control {
+    top: -70px !important;
+    right: 0 !important;
+  }
+
+  .aureus-theme-toggle {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Password eye: keep it visually inside the input shell, without its own box. */
+.aureus-password-visibility button,
+.aureus-password-visibility .pf-v5-c-button,
+.aureus-field-shell .pf-v5-c-button.pf-m-control {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+.aureus-password-visibility button::before,
+.aureus-password-visibility button::after,
+.aureus-password-visibility .pf-v5-c-button::before,
+.aureus-password-visibility .pf-v5-c-button::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.aureus-password-visibility button:focus,
+.aureus-password-visibility button:focus-visible,
+.aureus-password-visibility button:active {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.aureus-password-visibility button:focus-visible {
+  outline: 2px solid var(--aureus-gold) !important;
+  outline-offset: -4px !important;
+}
+
+/* Slightly compact the existing layout without changing its structure or palette. */
+.pf-v5-c-login__header,
+#kc-header {
+  margin-bottom: 40px !important;
+}
+
+.pf-v5-c-login__main-body {
+  padding: 28px 30px 0 !important;
+}
+
+.aureus-login-heading {
+  font-size: 30px !important;
+}
+
+.aureus-login-intro {
+  margin-bottom: 30px !important;
+}
+
+.aureus-field-shell {
+  min-height: 53px !important;
+}
+
+.aureus-input-control input,
+.aureus-field-shell input {
+  min-height: 51px !important;
+  font-size: 13px !important;
+}
+
+.aureus-password-visibility button,
+.aureus-password-visibility .pf-v5-c-button,
+.aureus-field-shell .pf-v5-c-button.pf-m-control {
+  min-height: 51px !important;
+}
+
+.aureus-login-form .pf-v5-c-form__group {
+  margin-bottom: 20px !important;
+}
+
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text {
+  font-size: 13px !important;
+}
+
+.aureus-login-form .pf-v5-c-button.pf-m-primary,
+.pf-v5-c-button.pf-m-primary {
+  min-height: 53px !important;
+  margin-top: 22px !important;
+  font-size: 13px !important;
+}
+
+.aureus-register-button {
+  min-height: 53px !important;
+  font-size: 13px !important;
+}
+
+@media (max-width: 600px) {
+  .pf-v5-c-login__main-body {
+    padding: 23px 21px 0 !important;
+  }
+
+  .aureus-login-heading {
+    font-size: 26px !important;
+  }
+
+  .aureus-field-shell {
+    min-height: 50px !important;
+  }
+
+  .aureus-input-control input,
+  .aureus-field-shell input,
+  .aureus-password-visibility button,
+  .aureus-password-visibility .pf-v5-c-button,
+  .aureus-field-shell .pf-v5-c-button.pf-m-control {
+    min-height: 48px !important;
+  }
+
+  .pf-v5-c-button.pf-m-primary,
+  .aureus-register-button {
+    min-height: 50px !important;
+  }
+}
