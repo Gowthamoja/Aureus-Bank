@@ -1,20 +1,44 @@
+
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * End both the local Auth.js session and the Keycloak browser SSO session.
- * The browser submits a POST form so this state-changing operation is not
- * exposed as a cross-site GET request.
+ * Ends both the local Auth.js session and the Keycloak browser SSO session.
  */
 export async function POST(request: NextRequest) {
+  const secret = process.env.AUTH_SECRET;
+
+  if (!secret) {
+    return NextResponse.json(
+      { message: "Authentication configuration error." },
+      { status: 500 },
+    );
+  }
+
+  // Use exactly the same cookie detection logic as keycloak-auth.ts.
+  const secure =
+    process.env.AUTH_URL?.startsWith("https://") === true ||
+    request.nextUrl.protocol === "https:";
+
+  const cookieName = secure
+    ? "__Secure-authjs.session-token"
+    : "authjs.session-token";
+
+  // Explicitly retrieve the production session cookie.
   const token = await getToken({
     req: request,
-    secret: process.env.AUTH_SECRET,
+    secret,
+    cookieName,
+    secureCookie: secure,
   });
 
   const issuer = process.env.KEYCLOAK_ISSUER?.replace(/\/+$/, "");
   const clientId = process.env.KEYCLOAK_CLIENT_ID;
-  const applicationBase = new URL(process.env.AUTH_URL || request.url);
+
+  const applicationBase = new URL(
+    process.env.AUTH_URL || request.url,
+  );
+
   const returnUrl = new URL("/", applicationBase).toString();
 
   let destination = returnUrl;
@@ -26,31 +50,47 @@ export async function POST(request: NextRequest) {
 
     if (typeof token?.idToken === "string" && token.idToken) {
       logoutUrl.searchParams.set("id_token_hint", token.idToken);
+    } else {
+      console.warn(
+        "Keycloak logout: ID token was not found in the Auth.js session.",
+      );
     }
 
     if (clientId) {
       logoutUrl.searchParams.set("client_id", clientId);
     }
 
-    logoutUrl.searchParams.set("post_logout_redirect_uri", returnUrl);
+    logoutUrl.searchParams.set(
+      "post_logout_redirect_uri",
+      returnUrl,
+    );
+
     destination = logoutUrl.toString();
   }
 
   const response = NextResponse.redirect(destination, 303);
 
-  // Auth.js uses different cookie names for HTTP and HTTPS deployments and
-  // may split large JWT cookies into numbered chunks.
+  // Clear every Auth.js session cookie and its numbered chunks.
   for (const cookie of request.cookies.getAll()) {
-    if (
+    const isSessionCookie =
       cookie.name.startsWith("authjs.session-token") ||
       cookie.name.startsWith("__Secure-authjs.session-token") ||
       cookie.name.startsWith("next-auth.session-token") ||
-      cookie.name.startsWith("__Secure-next-auth.session-token")
-    ) {
-      response.cookies.delete(cookie.name);
+      cookie.name.startsWith("__Secure-next-auth.session-token");
+
+    if (isSessionCookie) {
+      response.cookies.set(cookie.name, "", {
+        httpOnly: true,
+        secure: cookie.name.startsWith("__Secure-"),
+        sameSite: "lax",
+        path: "/",
+        maxAge: 0,
+        expires: new Date(0),
+      });
     }
   }
 
   response.headers.set("Cache-Control", "no-store, max-age=0");
+
   return response;
 }
